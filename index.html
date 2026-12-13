@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR-Rechnung · fantuz</title>
+<meta name="description" content="Follow a Swiss QR-bill from a FileMaker record to a PDF. See how the command-line client prepares the fields and returns the results.">
+<style>
+:root{--ink:#1c1c1b;--paper:#f7f6f0;--line:#cac9c3;--sub:#50514d;--accent:#ffa395}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px 'Helvetica Neue',Arial,sans-serif;margin:0}
+header,main,footer{width:min(90%,1240px);margin:auto}
+header,footer,.brand,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{height:81px;border-bottom:1px solid;font-size:15px;font-weight:bold;letter-spacing:-.4px}
+.brand b{font-size:25px;letter-spacing:-1.5px}
+.brand span{font-weight:400;color:var(--sub)}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #3347dd;outline-offset:4px}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:5%;padding:clamp(44px,5vw,80px) 0}
+.hero svg{display:block;border-radius:11px;width:100%;height:auto}
+.tag,small{font:600 12px/1.5 Consolas,'Courier New',monospace;letter-spacing:.065em;text-transform:uppercase}
+.tag:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:9px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(55px,6.1vw,84px);letter-spacing:-.068em;line-height:1.04;margin:14px 0 18px}
+h1 span{color:#ed4531}
+p{font-size:17px;line-height:1.55;letter-spacing:-.18px;color:var(--sub);max-width:66ch}
+.hero p{max-width:45ch;font-size:clamp(17px,1.55vw,21px);line-height:1.4;letter-spacing:-.4px}
+.cta{display:inline-block;background:var(--ink);color:var(--paper);padding:15px 23px;border-radius:32px;font-weight:600;font-size:15px;margin-top:26px}
+.cta:hover,.links a:hover{background:var(--accent);color:var(--ink);text-decoration:none}
+.journal,.end{border-top:1px solid var(--ink);display:grid;grid-template-columns:30% 1fr;gap:8%;padding:45px 0}
+h2{font-size:clamp(32px,3.4vw,48px);letter-spacing:-.056em;line-height:1.02}
+aside p{margin-top:20px;font-size:16px;max-width:33ch}
+article+article{border-top:1px solid var(--line);margin-top:32px;padding-top:32px}
+small{display:inline-block;padding:4px 9px;background:var(--accent);border-radius:4px}
+h3{font-size:clamp(24px,2.25vw,32px);letter-spacing:-.046em;line-height:1.12;margin:16px 0 10px}
+code{font: .92em Consolas,monospace;overflow-wrap:anywhere;color:var(--ink);background:#eae9e2;padding:1px 4px;border-radius:3px}article a{font-size:15px;display:inline-block;font-weight:600;margin-top:15px;letter-spacing:-.2px}
+.links{justify-content:start;gap:8px;margin-top:18px}
+.links a{font-size:14px;padding:12px 16px;border:1px solid var(--line);border-radius:30px}
+footer{border-top:1px solid var(--line);padding:25px 0 45px;color:var(--sub);font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:30px}.hero p{max-width:55ch}h1{font-size:clamp(42px,10vw,78px)}.journal,.end{grid-template-columns:1fr;gap:25px;padding:32px 0}aside p{max-width:60ch;margin-top:12px}header{height:65px;font-size:14px}.brand{gap:7px}.brand b{font-size:21px}.hero{padding:36px 0}p{font-size:16px}.cta{margin-top:20px}}
+@media(max-width:390px){.brand span{font-size:12px}header{gap:6px;font-size:13px}.tag{letter-spacing:0}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../"><b>← fantuz</b> <span>/ &nbsp; Browser Studio</span></a><a href="https://github.com/fantuz/QR-Rechnung">GitHub ↗</a></header>
+<main>
+<section class="hero">
+<div><div class="tag">Swiss QR-bill guide</div>
+<h1>QR-Rechnung<span>.</span></h1>
+<p>Follow a Swiss QR-bill from a FileMaker record to a PDF. See how the command-line client prepares the fields and returns the results.</p>
+<a class="cta" href="https://github.com/fantuz/QR-Rechnung/blob/main/README.md#example">View the example &nbsp; ↗</a></div>
+<svg aria-hidden="true" viewBox="0 0 480 270"><rect x="0" y="0" width="480" height="270" fill="#f04636" rx="0"/><g transform="rotate(11 240 135)"><rect x="91" y="-28" width="320" height="360" fill="#9a201e" rx="2"/><rect x="82" y="-36" width="320" height="360" fill="#fffced" rx="0"/><rect x="108" y="12" width="48" height="48" fill="#f04636" rx="0"/><rect x="117" y="31" width="30" height="10" fill="#fffced" rx="0"/><rect x="127" y="21" width="10" height="30" fill="#fffced" rx="0"/><rect x="278" y="20" width="97" height="9" fill="#1c1c20" rx="0"/><rect x="309" y="38" width="66" height="5" fill="#1c1c20" rx="0"/><rect x="278" y="51" width="97" height="5" fill="#1c1c20" rx="0"/><path d="M82 91H402M196 91V320" stroke="#1c1c20" stroke-width="1.5" stroke-dasharray="5 5"/><rect x="103" y="113" width="73" height="9" fill="#1c1c20" rx="0"/><rect x="103" y="142" width="60" height="4" fill="#757571" rx="0"/><rect x="103" y="155" width="72" height="4" fill="#757571" rx="0"/><rect x="103" y="168" width="52" height="4" fill="#757571" rx="0"/><rect x="103" y="181" width="48" height="4" fill="#757571" rx="0"/><text x="103" y="234" font-family="Arial" font-size="18" font-weight="700" fill="#1c1c20">CHF</text><rect x="215" y="113" width="66" height="9" fill="#1c1c20" rx="0"/><g transform="translate(215 141)"><rect x="45" y="0" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="0" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="5" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="5" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="10" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="10" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="15" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="15" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="20" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="20" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="25" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="25" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="30" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="30" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="35" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="35" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="5" y="40" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="15" y="40" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="25" y="40" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="35" y="40" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="40" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="40" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="65" y="40" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="75" y="40" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="85" y="40" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="95" y="40" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="5" y="45" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="15" y="45" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="25" y="45" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="35" y="45" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="45" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="45" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="65" y="45" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="75" y="45" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="85" y="45" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="95" y="45" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="5" y="50" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="15" y="50" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="25" y="50" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="35" y="50" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="50" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="50" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="65" y="50" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="75" y="50" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="85" y="50" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="95" y="50" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="5" y="55" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="15" y="55" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="25" y="55" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="35" y="55" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="55" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="55" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="65" y="55" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="75" y="55" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="85" y="55" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="95" y="55" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="100" y="55" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="5" y="60" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="15" y="60" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="25" y="60" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="35" y="60" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="60" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="60" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="65" y="60" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="75" y="60" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="85" y="60" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="100" y="60" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="65" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="65" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="65" y="65" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="75" y="65" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="85" y="65" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="100" y="65" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="70" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="70" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="65" y="70" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="75" y="70" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="90" y="70" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="100" y="70" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="75" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="75" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="65" y="75" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="75" y="75" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="90" y="75" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="100" y="75" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="80" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="80" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="65" y="80" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="80" y="80" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="90" y="80" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="100" y="80" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="85" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="85" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="65" y="85" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="80" y="85" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="90" y="85" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="100" y="85" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="90" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="90" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="70" y="90" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="80" y="90" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="90" y="90" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="100" y="90" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="95" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="55" y="95" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="70" y="95" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="80" y="95" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="90" y="95" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="100" y="95" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="45" y="100" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="60" y="100" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="70" y="100" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="80" y="100" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="90" y="100" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="100" y="100" width="5" height="5" fill="#1c1c20" rx="0"/><rect x="0" y="0" width="35" height="35" fill="#1c1c20" rx="0"/><rect x="5" y="5" width="25" height="25" fill="#fffced" rx="0"/><rect x="10" y="10" width="15" height="15" fill="#1c1c20" rx="0"/><rect x="70" y="0" width="35" height="35" fill="#1c1c20" rx="0"/><rect x="75" y="5" width="25" height="25" fill="#fffced" rx="0"/><rect x="80" y="10" width="15" height="15" fill="#1c1c20" rx="0"/><rect x="0" y="70" width="35" height="35" fill="#1c1c20" rx="0"/><rect x="5" y="75" width="25" height="25" fill="#fffced" rx="0"/><rect x="10" y="80" width="15" height="15" fill="#1c1c20" rx="0"/><rect x="37" y="37" width="31" height="31" fill="#fffced" rx="0"/><rect x="39" y="39" width="27" height="27" fill="#1c1c20" rx="0"/><rect x="43" y="49" width="19" height="7" fill="#fffced" rx="0"/><rect x="49" y="43" width="7" height="19" fill="#fffced" rx="0"/></g><rect x="337" y="141" width="35" height="4" fill="#757571" rx="0"/><rect x="337" y="155" width="41" height="4" fill="#757571" rx="0"/><rect x="337" y="169" width="35" height="4" fill="#757571" rx="0"/><rect x="337" y="183" width="41" height="4" fill="#757571" rx="0"/><rect x="337" y="197" width="35" height="4" fill="#757571" rx="0"/><rect x="337" y="211" width="41" height="4" fill="#757571" rx="0"/><rect x="337" y="225" width="35" height="4" fill="#757571" rx="0"/></g>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter><rect width="480" height="270" opacity=".17" filter="url(#grain)" style="mix-blend-mode:multiply"/></svg>
+</section>
+<section class="journal">
+<aside><h2>From fields to PDF</h2><p>This page is a guide. It collects no invoice details. The command-line client sends the supplied invoice and address data to the PostFinance QR generator.</p></aside>
+<div>
+<article>
+<small>01 / Setup</small><h3>Keep the files together</h3>
+<p>The two launchers, <code>curl.sh</code> and <code>curl-rest.sh</code>, use Python 3.9 or later and its standard library. Keep them with the Python modules when linking the tool to FileMaker. Run <code>./curl.sh --help</code> to inspect the options.</p>
+<a href="https://github.com/fantuz/QR-Rechnung">Project files ↗</a>
+</article>
+<article>
+<small>02 / Input</small><h3>Prepare the invoice fields</h3>
+<p>The repository example shows how to supply a creditor, address, currency, amount and payment details. The client can leave the amount open and accepts accented names and messages. If it rejects a character, the error identifies the field to review.</p>
+<a href="https://github.com/fantuz/QR-Rechnung/blob/main/qrbill_input.py">Input handling ↗</a>
+</article>
+<article>
+<small>03 / Request</small><h3>Generate the document</h3>
+<p>Create the output folder first. The client uses a separate PostFinance session for each invocation. Choose a different directory for each concurrent run because the checksum files have fixed names.</p>
+<a href="https://github.com/fantuz/QR-Rechnung/blob/main/postfinance_qrbill.py">PostFinance client ↗</a>
+</article>
+<article>
+<small>04 / Result</small><h3>Read the outputs in FileMaker</h3>
+<p>Check the exit status before reading files. On success, the output directory contains the requested PDF, plus <code>crc_ref</code> and <code>crc_amt</code> files in both CSV and HTML formats. FileMaker can use these alongside the generated document.</p>
+<a href="https://github.com/fantuz/QR-Rechnung/blob/main/README.md#text-and-output">Output conventions ↗</a>
+</article>
+</div></section>
+<section class="end"><h2>Test offline</h2><div><p>Run <code>python3 -B -m unittest -v</code> from the project folder. The tests use synthetic records and simulate the PostFinance requests, so you can check the integration without sending a real invoice.</p>
+<div class="links"><a href="https://github.com/fantuz/QR-Rechnung/blob/main/test_postfinance_qrbill.py">Test suite ↗</a>
+<a href="https://github.com/fantuz/QR-Rechnung/blob/main/countries.dat">Country codes ↗</a>
+<a href="https://github.com/fantuz/QR-Rechnung/blob/main/README.md#example">Command examples ↗</a></div>
+</div></section>
+</main>
+<footer><a href="../">← Browser Studio</a><a href="https://github.com/fantuz/QR-Rechnung">fantuz / QR-Rechnung ↗</a></footer>
+</body></html>
