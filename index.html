@@ -40,10 +40,13 @@ code{font: .92em Consolas,monospace;overflow-wrap:anywhere;color:var(--ink);back
 footer{border-top:1px solid var(--line);padding:25px 0 45px;color:var(--sub);font-size:14px}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:30px}.hero p{max-width:55ch}h1{font-size:clamp(42px,10vw,78px)}.journal,.end{grid-template-columns:1fr;gap:25px;padding:32px 0}aside p{max-width:60ch;margin-top:12px}header{height:65px;font-size:14px}.brand{gap:7px}.brand b{font-size:21px}.hero{padding:36px 0}p{font-size:16px}.cta{margin-top:20px}}
 @media(max-width:390px){.brand span{font-size:12px}header{gap:6px;font-size:13px}.tag{letter-spacing:0}}
+.project-links{display:flex;align-items:center;gap:20px;white-space:nowrap}
+.project-links a{display:inline-flex;align-items:center;min-height:40px}
+@media(max-width:490px){header .brand span{display:none}.project-links{gap:14px;font-size:14px}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="../"><b>← fantuz</b> <span>/ &nbsp; Browser Studio</span></a><a href="https://github.com/fantuz/QR-Rechnung">GitHub ↗</a></header>
+<header><a class="brand" href="../"><b>← fantuz</b> <span>/ &nbsp; Browser Studio</span></a><nav class="project-links" aria-label="Project links"><a href="https://github.com/fantuz/QR-Rechnung">GitHub ↗</a><a href="https://github.com/fantuz" rel="me" aria-label="Follow me on GitHub">Follow me ↗</a></nav></header>
 <main>
 <section class="hero">
 <div><div class="tag">Swiss QR-bill guide</div>
